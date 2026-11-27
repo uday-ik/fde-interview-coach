@@ -9,7 +9,8 @@ Ship the current work, in this order. Stop and tell me if any step fails.
 2. Show `git status` and a short summary of the diff: which files changed and why.
 3. Draft a commit message: a short subject line (what changed), then a body (why). Show it to me
    and WAIT for my approval or edits.
-4. After I approve: commit, then push the current branch (`git push -u origin HEAD`).
+4. After I approve: commit. If this repo has no remote yet, stop here and tell me the commit is done.
+   Otherwise push the current branch (`git push -u origin HEAD`).
 5. Open a pull request with `gh pr create`. Title = the commit subject. Body = what changed, why,
    and the test result. Include this note if I gave one: $ARGUMENTS
 6. Print the PR link.

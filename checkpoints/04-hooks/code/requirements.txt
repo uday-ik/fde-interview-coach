@@ -9,6 +9,6 @@ pytest
 httpx                   # required by FastAPI's TestClient
 
 # --- Used later in the workshop ---
-ruff                    # Module 4 (hooks): linting/formatting
-mypy                    # Module 4 (hooks): type checking
-fastmcp                 # Module 5 (MCP): the interview-guides server
+ruff                    # Module 3 (hooks): linting/formatting
+mypy                    # Module 3 (hooks): type checking
+fastmcp                 # Module 4 (MCP): the interview-guides server

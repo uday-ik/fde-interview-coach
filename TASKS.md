@@ -152,6 +152,14 @@ suite of 7). `format_scorecard()` no longer has nested if/else. Commit your work
 
 **Answer:** `checkpoints/03-build-test-debug-refactor/code` (see `app/main.py`, `app/scoring.py`, `tests/test_score.py`)
 
+### 2.5 Keep CLAUDE.md true
+CLAUDE.md still says `/score` is a stub and `/progress` is missing. A stale CLAUDE.md misleads every
+later session, so update it now:
+```
+Update CLAUDE.md so it reflects what's built now: /score and /progress work, and the
+compute_total bug is fixed. Change nothing else.
+```
+
 ---
 
 ## M3 · Hooks (20 min)
@@ -263,7 +271,8 @@ Create a slash command at .claude/commands/ship.md that ships my work safely: ru
 and stop if anything fails; show git status and a short summary of the diff; draft a commit
 message (subject = what, body = why) and wait for my approval; then commit, push the current
 branch and open a pull request with gh. Use $ARGUMENTS as an optional note for the PR body.
-Never force-push and never push straight to main.
+Never force-push and never push straight to main. If there's no remote, still commit after my
+approval, then stop and tell me.
 ```
 A second example, `/report` (summarises your practice results), is in the checkpoint.
 
