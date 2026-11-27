@@ -15,12 +15,12 @@ holds the answer.
 
 **Goal:** the starter app runs, its tests pass, and `my-coach/` has its own git history.
 
-Follow the [Quick start](README.md#quick-start), then give `my-coach` its own git repo. It's gitignored
-by this repo, so without this step `git diff`, `git checkout` and `/ship` have nothing to work on:
+Follow the [local setup](README.md#local-setup-step-by-step) in the README. Its step 3 gives `my-coach` its own
+git repo; `my-coach` is gitignored by this repo, so without that step `git diff` and `/ship` have nothing to work on:
 
 ```bash
 cd my-coach
-git init
+git init -b main
 git add -A
 git commit -m "Starting point"
 ```
@@ -88,9 +88,11 @@ Do NOT write any code. First give me a plan:
 Good. Add a step to handle the case where results.json is empty so we never divide by
 zero. Also add a note to write one test for this endpoint.
 ```
-Approve the plan (leave Plan Mode), then:
+Plan Mode can't write files, so press **Shift+Tab** to leave it first. If Claude offers to start building, say
+no: you build it in M2. Then:
 ```
-Save this final plan as a markdown file at plans/001-progress-endpoint-plan.md.
+Save this final plan as a markdown file at plans/001-progress-endpoint-plan.md. Don't
+implement anything yet.
 ```
 
 **Check it yourself:** `plans/001-progress-endpoint-plan.md` exists, mentions the empty-file case and a
@@ -142,13 +144,13 @@ counted, then run the test again.
 ### 2.4 Refactor safely
 **Think of it like** tidying the kitchen without changing the recipe: same dish, easier to work in.
 ```
-Refactor format_scorecard(). It's a nested if/else. Make it small and flat using a
+Refactor format_scorecard() — it's a nested if/else. Make it small and flat using a
 lookup table for the summary bands. Behaviour must stay identical; keep the tests green.
 ```
 
 **Check it yourself:** `pytest -q` → all passed (about 4 if you wrote one test; the checkpoint has a fuller
-suite of 7). `format_scorecard()` no longer has nested if/else. Commit your work: `git add -A`, then
-`git commit -m "Build /score and /progress, fix compute_total, refactor"`.
+suite of 7). `format_scorecard()` no longer has nested if/else. `git diff --stat` shows what Claude changed;
+you commit it all in M5 with `/ship`.
 
 **Answer:** `checkpoints/03-build-test-debug-refactor/code` (see `app/main.py`, `app/scoring.py`, `tests/test_score.py`)
 
@@ -180,7 +182,8 @@ That script reads the tool-call JSON from stdin, and if the file path contains "
 ### 3.2 Lint and type-check every edit
 ```
 Now add a PostToolUse hook in .claude/settings.json matching Edit, Write and MultiEdit
-that runs .claude/hooks/checks.py. That script runs ruff then mypy, and if either fails,
+that runs .claude/hooks/checks.py. That script runs "ruff check app tests" and "mypy app",
+and if either fails,
 prints the output to stderr and exits non-zero so I can see and fix it.
 ```
 
@@ -219,7 +222,7 @@ and get_guide(name) returns the full markdown of one guide. Raise a clear error 
 name doesn't exist.
 ```
 
-Check it starts (it prints nothing and waits, which is correct for a stdio server; press Ctrl+C):
+Check it starts (it prints a FastMCP banner and then waits, which is correct for a stdio server; press Ctrl+C):
 ```bash
 python mcp/server.py
 ```
@@ -232,7 +235,7 @@ claude mcp list
 folder and approve it. **Restart Claude Code**, then:
 ```
 Using the interview-guides MCP server, list the guides, then fetch the decomposition
-guide and summarise its top tips.
+guide and summarise its top 3 tips.
 ```
 
 **You should see:** Claude calls `list_guides` and `get_guide` (shown as MCP tool calls) instead of reading
@@ -258,9 +261,9 @@ comes (Claude decides when); a **command** is a speed-dial button you press (you
 ### 5.1 A Skill
 ```
 Create a Skill at .claude/skills/interview-coach/SKILL.md. It runs a mock FDE interview
-round: present one scenario, give progressive hints only when asked, ask for the approach
-before the detail, then score the answer against the rubric. Write a description so you
-load it when I say "let's practise" or "run a mock round".
+round: ask which round, present one question, take the answer, then score it 0-5 per
+rubric category with a total out of 20 and one improvement. Write a description so you
+know to load it when I ask to 'practise' or 'run a mock round'.
 ```
 
 ### 5.2 A `/ship` command
@@ -269,26 +272,34 @@ safe way every time.
 ```
 Create a slash command at .claude/commands/ship.md that ships my work safely: run pytest -q
 and stop if anything fails; show git status and a short summary of the diff; draft a commit
-message (subject = what, body = why) and wait for my approval; then commit, push the current
-branch and open a pull request with gh. Use $ARGUMENTS as an optional note for the PR body.
-Never force-push and never push straight to main. If there's no remote, still commit after my
-approval, then stop and tell me.
+message (subject = what changed, body = why) and wait for my approval; then commit, push the
+current branch, and open a pull request with gh pr create. Never force-push and never push
+straight to main. Let me pass an optional note for the PR. If there's no remote, still commit
+after my approval, then stop and tell me.
 ```
 A second example, `/report` (summarises your practice results), is in the checkpoint.
 
 ### 5.3 A subagent
 ```
-Spin up a subagent to draft a new interview guide at resources/negotiation-guide.md,
-structured like the existing guides.
+Spin up a subagent to draft a new interview guide at resources/negotiation-guide.md
+(structure it like the existing guides). While it works, we'll keep refining scoring in
+the main session.
+```
+
+Work on a branch, so `/ship` never commits straight to `main`:
+```bash
+git checkout -b build-the-coach
 ```
 
 **Restart Claude Code**, then try them:
 - Say `let's practise`: the Skill loads by itself and starts a round.
-- Type `/ship first version of the coach`: tests run, then a commit message appears and **waits for your approval**.
+- Type `/ship first full version of the interview coach`: tests run, then a commit message appears and
+  **waits for your approval**.
 
 **About pushing:** `my-coach` has no GitHub remote yet, so `/ship` stops after the commit. That's
 expected. To see the full flow, create an empty GitHub repo, then
-`git remote add origin <url>`, `git push -u origin main`, `gh auth login`, and run `/ship` on a branch.
+`git remote add origin <url>`, `git push -u origin main`, `gh auth login`, and run `/ship` again from the
+`build-the-coach` branch.
 
 **Check it yourself:** in Claude Code, type `/` and see `ship` and `report` listed; the files
 `.claude/skills/interview-coach/SKILL.md` and `.claude/commands/ship.md` exist; `pytest -q` is green.
