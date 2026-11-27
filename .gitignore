@@ -1,4 +1,4 @@
-# Learner's workbench and virtual envs — never commit these
+# Your working copy (Part A) and virtual envs: never commit these
 my-coach/
 .venv/
 __pycache__/
@@ -10,7 +10,3 @@ __pycache__/
 .mypy_cache/
 .deepeval*
 
-# Learner-facing content lives in the demo guide, not the repo (kept local only)
-checkpoints/*/index.md
-checkpoints/README.md
-checkpoints/*/code/README.md

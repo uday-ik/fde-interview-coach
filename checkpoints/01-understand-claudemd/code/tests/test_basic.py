@@ -1,6 +1,6 @@
 """Basic tests.  Run:  pytest -q
 
-These cover the endpoints that already work in the seed. In Module 3 (test)
+These cover the endpoints that already work in the seed. In Module 2 (test)
 you'll ADD adversarial tests for /score that reveal the compute_total() bug.
 """
 from __future__ import annotations

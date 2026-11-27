@@ -1,4 +1,4 @@
-"""Scoring logic — FINISHED version (Module 3 complete).
+"""Scoring logic — FINISHED version (Module 2 complete).
 
 What changed from the start state:
   * score_with_openai() -> implemented against the OpenAI API

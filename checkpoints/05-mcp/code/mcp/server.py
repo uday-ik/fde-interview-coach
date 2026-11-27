@@ -1,4 +1,4 @@
-"""MCP server (Module 5) — serve the interview guides to Claude Code.
+"""MCP server (Module 4) — serve the interview guides to Claude Code.
 
 MCP (Model Context Protocol) is how an AI agent reaches data that lives OUTSIDE
 its codebase. Here we expose the markdown guides in ../resources so Claude can

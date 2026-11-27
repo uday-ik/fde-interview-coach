@@ -1,5 +1,5 @@
 {
-  "_comment": "Module 4 (Hooks) - deterministic guardrails that ALWAYS run. Committed to the repo so the whole team gets them automatically.",
+  "_comment": "Module 3 (Hooks) - deterministic guardrails that ALWAYS run. Committed to the repo so the whole team gets them automatically.",
   "hooks": {
     "PreToolUse": [
       {

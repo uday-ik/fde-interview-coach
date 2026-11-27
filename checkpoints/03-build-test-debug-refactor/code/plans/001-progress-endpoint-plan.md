@@ -1,6 +1,6 @@
 # Plan: add a session progress endpoint
 
-*Produced in **Module 2 (Plan Mode)** — Claude Code explored the codebase in
+*Produced in **Module 1 (Plan Mode)** — Claude Code explored the codebase in
 read-only mode and proposed this. Nothing was written until the plan was
 approved. Store plans in the repo: they double as decision records and as
 ready-made PR descriptions.*

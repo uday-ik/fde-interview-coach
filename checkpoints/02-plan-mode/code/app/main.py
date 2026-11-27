@@ -39,7 +39,7 @@ def get_questions(round: str) -> list[Question]:
 def post_score(request: ScoreRequest) -> ScoreResponse:
     """Score a candidate's answer against the rubric.
 
-    STUB (Module 3 - build): right now this returns a fixed placeholder.
+    STUB (Module 2 - build): right now this returns a fixed placeholder.
     During the workshop you'll wire it to scoring.score_answer(request.answer)
     so it returns real per-category scores and saves the result.
     """

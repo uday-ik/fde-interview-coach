@@ -2,7 +2,7 @@
 
 What changed from the start state:
   * POST /score is wired to scoring.score_answer() and records each result
-  * GET /progress added (planned in Module 2, built in Module 3; spec written later in Module 7)
+  * GET /progress added (planned in Module 1, built in Module 2)
 """
 from __future__ import annotations
 
